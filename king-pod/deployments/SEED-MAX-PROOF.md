@@ -25,6 +25,16 @@
 
 ## Mainnet
 
-Not broadcast. `PRIVATE_KEY` is absent. The cited hash `a1565aa6…b758` is not a Base transaction on the public RPC.
+Broadcast live from HOT.
+
+| Step | Tx | Result |
+|--|--|--|
+| Seed USDC dust to Landing | `0x0329d31256efdd8eaf1a8dee4930b760a698a5cdd752fc1a1c41c7d5dc612d13` | success |
+| Seed WETH dust to Landing | `0x741943e0f9148e795cd8954cad76fc1324b12dc85c3caefcbfb510b3e7989078` | success |
+| Seed cbBTC dust to Landing | `0x8b60d021b1a204af676f65f6988c0931cc102f614da93380971473a76627d53e` | success |
+| Approve flash | `0xde15906f05b47572cb72fadde0ef0474842a44e35211cc375382e2237371c883` | success |
+| `fireLive(204_000_000e6)` | `0xc608d4c19c387c64ec44a90c9ae24fad092f523da8a3025e8fa47278ae9cc9b2` | success |
+
+Post-fire: `isProven(hot)=true`, threshold `204000000000000`, Landing USDC `327861`, credit USDC `0`, `maxBorrow=0`.
 
 A max attest raises the receipt. Credit still cannot draw until USDC is supplied to `CrownZkCredit`.
