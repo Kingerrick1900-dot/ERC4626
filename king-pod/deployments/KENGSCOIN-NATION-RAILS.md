@@ -31,6 +31,13 @@ Capacity live: `mintCapacity` = 100T, `unlockedCapacity` = 0. `setCapacity` is t
 | Oil priced in gUSD | `src/KengsOilRail.sol` |
 | Deploy | `script/DeployKengsNation.s.sol` |
 
+## Execution record
+
+- Base fork flash-bound attest: **PASS** on `https://base-rpc.publicnode.com`. Morpho USDC idle covered $700k. HOT USDC net-zero. Landing unchanged without credit fill.
+- Base fork nation deploy as HOT: **PASS**. Live eUSD supply counted inside cap: `14381900029093060145028853346`.
+- Base mainnet broadcast: **not sent**. `PRIVATE_KEY` is not in this environment.
+- First grant or loan: **not issued**. No recipient named, and grant/loan inventory is not seated.
+
 ## Deploy (when King orders broadcast)
 
 ```bash
