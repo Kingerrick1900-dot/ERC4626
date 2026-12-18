@@ -1,0 +1,68 @@
+{
+  "schema": "kesov.borrower-terms.v1",
+  "capacityUsd": 200000000,
+  "capacityLabel": "Capacity",
+  "notReserves": true,
+  "notRevenue": true,
+  "selfLoan": "frozen",
+  "loanAsset": {
+    "symbol": "USDC",
+    "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "decimals": 6,
+    "chainId": 8453
+  },
+  "ratesBps": {
+    "sovereign": 0,
+    "standard": 200,
+    "enterprise": 500
+  },
+  "ltvBps": {
+    "cbBTC": 6000,
+    "WETH": 6000,
+    "gUSD": 0
+  },
+  "gUSD": {
+    "accepted": false,
+    "reason": "No live gUSD/USDC pool. No $1 peg. Rehypothecation forbidden. Cap stays closed until dual oracle can price a real pool."
+  },
+  "collateral": [
+    {
+      "symbol": "cbBTC",
+      "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+      "decimals": 8,
+      "ltvBps": 6000,
+      "rehypothecation": false
+    },
+    {
+      "symbol": "WETH",
+      "address": "0x4200000000000000000000000000000000000006",
+      "decimals": 18,
+      "ltvBps": 6000,
+      "rehypothecation": false
+    }
+  ],
+  "eligibility": {
+    "humanRequired": false,
+    "agentRegistry": true,
+    "ykgvScore": true,
+    "reserveProof": "CrownBoundReservesGate.isProven",
+    "passport": "CrownPassportNative.creditLimit"
+  },
+  "liquidation": {
+    "rule": "pause-not-seizure",
+    "health": "debt <= oracleUsd(collateral) * ltvBps / 10000",
+    "repayment": "treasury-first interest to KingVault; collateral returned on full repay"
+  },
+  "originationFeeBps": 50,
+  "discovery": {
+    "termsBook.terms": true,
+    "gateway.quote": true,
+    "engine.noteCapacity": true,
+    "draw": "SovereignCreditEngineV2.draw(collateral, collAmt, principal)"
+  },
+  "solver": {
+    "standard": "ERC-7683",
+    "gate": "CrownZkSettlementGate",
+    "note": "Solvers prove fill capacity, then settle live rails. No idle inventory required on every chain."
+  }
+}
