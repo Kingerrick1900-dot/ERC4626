@@ -1,0 +1,31 @@
+{
+  "x402Version": 1,
+  "network": "base",
+  "chainId": 8453,
+  "payTo": "0xA1aFcb46a64C9173519180458C1cF302179c832a",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "feeAsset": "USDC",
+  "eleFee": false,
+  "endpoints": [
+    {"path": "/v1/gas", "priceUsdc": "0.005", "priceRaw": "5000", "name": "Base gas", "sample": true},
+    {"path": "/v1/wallet-balance", "priceUsdc": "0.005", "priceRaw": "5000", "name": "Wallet balance", "sample": true},
+    {"path": "/v1/token-risk", "priceUsdc": "0.01", "priceRaw": "10000", "name": "Token risk", "sample": true},
+    {"path": "/v1/liquidity-depth", "priceUsdc": "0.01", "priceRaw": "10000", "name": "Liquidity depth", "sample": false},
+    {"path": "/v1/liquidation-distance", "priceUsdc": "0.015", "priceRaw": "15000", "name": "Liquidation distance", "sample": false},
+    {"path": "/v1/borrow-quote", "priceUsdc": "0.02", "priceRaw": "20000", "name": "Borrow quote", "sample": false},
+    {"path": "/v1/passport", "priceUsdc": "0.01", "priceRaw": "10000", "name": "Passport eligibility", "sample": false},
+    {"path": "/v1/reserve-proof", "priceUsdc": "0.015", "priceRaw": "15000", "name": "Reserve proof", "sample": false},
+    {"path": "/v1/oracle", "priceUsdc": "0.01", "priceRaw": "10000", "name": "Dual oracle", "sample": false},
+    {"path": "/v1/capacity", "priceUsdc": "0.005", "priceRaw": "5000", "name": "Capacity label", "sample": false},
+    {"path": "/v1/terms", "priceUsdc": "0.005", "priceRaw": "5000", "name": "Machine terms", "sample": false},
+    {"path": "/v1/toll-preview", "priceUsdc": "0.005", "priceRaw": "5000", "name": "Toll preview", "sample": false},
+    {"path": "/v1/pool-depth", "priceUsdc": "0.01", "priceRaw": "10000", "name": "Pool depth", "sample": false},
+    {"path": "/v1/nonce", "priceUsdc": "0.005", "priceRaw": "5000", "name": "Nonce", "sample": false},
+    {"path": "/v1/receipt", "priceUsdc": "0.01", "priceRaw": "10000", "name": "Receipt lookup", "sample": false},
+    {"path": "/v1/observatory", "priceUsdc": "0.01", "priceRaw": "10000", "name": "Observatory", "sample": false},
+    {"path": "/v1/health-factor", "priceUsdc": "0.015", "priceRaw": "15000", "name": "Health factor", "sample": false},
+    {"path": "/v1/fee-schedule", "priceUsdc": "0.005", "priceRaw": "5000", "name": "Fee schedule", "sample": false},
+    {"path": "/v1/agent-quote", "priceUsdc": "0.02", "priceRaw": "20000", "name": "Agent quote", "sample": false},
+    {"path": "/v1/bundle", "priceUsdc": "0.02", "priceRaw": "20000", "name": "Full bundle", "sample": false}
+  ]
+}
