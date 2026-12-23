@@ -96,12 +96,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, {"sample": True, "path": path, "paid": False})
             price = PAID[path]
             terms = {
-                "x402Version": 1,
-                "error": "payment required",
+                "x402Version": 2,
+                "error": "Payment required",
+                "resource": {
+                    "url": path,
+                    "description": "Crown Base paid data. Fee settles in USDC to CTR.",
+                    "mimeType": "application/json",
+                    "serviceName": "Crown Toll",
+                    "tags": ["base", "crown", "usdc"],
+                },
                 "accepts": [
                     {
                         "scheme": "exact",
-                        "network": "base",
+                        "network": "eip155:8453",
                         "maxAmountRequired": str(price),
                         "asset": USDC,
                         "payTo": CTR,
@@ -112,6 +119,30 @@ class Handler(BaseHTTPRequestHandler):
                         "extra": {"name": "USD Coin", "version": "2"},
                     }
                 ],
+                "extensions": {
+                    "bazaar": {
+                        "info": {
+                            "input": {"type": "http", "method": "GET"},
+                            "output": {"type": "json", "example": {"ok": True, "path": path}},
+                        },
+                        "schema": {
+                            "$schema": "https://json-schema.org/draft/2020-12/schema",
+                            "type": "object",
+                            "properties": {
+                                "input": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {"type": "string", "const": "http"},
+                                        "method": {"type": "string", "enum": ["GET"]},
+                                    },
+                                    "required": ["type", "method"],
+                                },
+                                "output": {"type": "object"},
+                            },
+                            "required": ["input"],
+                        },
+                    }
+                },
             }
             return self._send(402, terms, {"payment-required": "x402"})
         return self._send(404, {"error": "not found"})
